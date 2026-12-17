@@ -1,0 +1,1471 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkSpace — Система управления коворкингом</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg:#f4f6fb;
+    --white:#fff;
+    --text:#19243a;
+    --muted:#8792a6;
+    --blue:#4169e1;
+    --blue-light:#edf2ff;
+    --green:#20b981;
+    --green-light:#e7f8f1;
+    --red:#ef6262;
+    --red-light:#fff0f0;
+    --orange:#ed9b42;
+    --border:#e9edf4;
+    --shadow:0 8px 30px rgba(32,48,80,.06);
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+button {
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+}
+
+.app {
+    display:flex;
+    min-height:100vh;
+}
+
+/* БОКОВОЕ МЕНЮ */
+
+.sidebar {
+    width:250px;
+    background:#17233c;
+    color:white;
+    padding:28px 18px;
+    display:flex;
+    flex-direction:column;
+    flex-shrink:0;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:0 10px;
+    margin-bottom:48px;
+}
+
+.logo-icon {
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    background:linear-gradient(135deg,#6689ff,#4169e1);
+    display:grid;
+    place-items:center;
+    font-size:23px;
+}
+
+.logo-name {
+    font-size:19px;
+    font-weight:800;
+}
+
+.logo-sub {
+    font-size:10px;
+    color:#aab6cc;
+    margin-top:3px;
+    letter-spacing:1.5px;
+}
+
+.menu-label {
+    color:#8290a9;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    padding:0 12px;
+    margin-bottom:14px;
+}
+
+.nav-button {
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:13px 14px;
+    border-radius:11px;
+    background:transparent;
+    color:#b6c1d5;
+    font-size:13px;
+    text-align:left;
+    margin-bottom:6px;
+    transition:.2s;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background:#293b60;
+    color:white;
+}
+
+.nav-icon {
+    font-size:18px;
+    width:22px;
+    text-align:center;
+}
+
+.sidebar-bottom {
+    margin-top:auto;
+    background:#243552;
+    border-radius:14px;
+    padding:17px;
+}
+
+.sidebar-bottom p {
+    color:#aebbd0;
+    font-size:11px;
+    line-height:1.6;
+}
+
+.sidebar-bottom strong {
+    display:block;
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+/* ОСНОВНАЯ ОБЛАСТЬ */
+
+.main {
+    flex:1;
+    min-width:0;
+    padding:30px 38px;
+}
+
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:34px;
+    gap:15px;
+}
+
+.breadcrumb {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.breadcrumb span {
+    color:var(--text);
+    font-weight:600;
+}
+
+.profile {
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.avatar {
+    width:39px;
+    height:39px;
+    background:#e1e9ff;
+    color:var(--blue);
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-weight:800;
+    font-size:13px;
+}
+
+.profile-info strong {
+    display:block;
+    font-size:12px;
+}
+
+.profile-info small {
+    color:var(--muted);
+    font-size:10px;
+}
+
+.page-title {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:25px;
+    gap:15px;
+}
+
+.page-title h1 {
+    font-size:27px;
+    letter-spacing:-.8px;
+}
+
+.page-title p {
+    font-size:12px;
+    color:var(--muted);
+    margin-top:8px;
+}
+
+.date-label {
+    color:var(--muted);
+    font-size:11px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:10px 13px;
+}
+
+/* СТАТИСТИКА */
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:17px;
+    margin-bottom:24px;
+}
+
+.stat-card {
+    background:white;
+    padding:21px;
+    border-radius:15px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+}
+
+.stat-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:17px;
+}
+
+.stat-icon {
+    width:38px;
+    height:38px;
+    border-radius:11px;
+    display:grid;
+    place-items:center;
+    font-size:18px;
+}
+
+.stat-card h2 {
+    font-size:27px;
+    letter-spacing:-1px;
+}
+
+.stat-card p {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:5px;
+}
+
+.stat-green {background:var(--green-light);}
+.stat-blue {background:var(--blue-light);}
+.stat-red {background:var(--red-light);}
+.stat-orange {background:#fff4e5;}
+
+/* ПАНЕЛИ */
+
+.content-grid {
+    display:grid;
+    grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);
+    gap:20px;
+    align-items:start;
+}
+
+.panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:23px;
+    margin-bottom:20px;
+}
+
+.panel-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.panel-header h2 {
+    font-size:15px;
+}
+
+.panel-header p {
+    font-size:10px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.small-tag {
+    background:var(--blue-light);
+    color:var(--blue);
+    font-size:10px;
+    padding:7px 10px;
+    border-radius:7px;
+    font-weight:600;
+}
+
+/* ЛЕГЕНДА И КАРТА */
+
+.legend {
+    display:flex;
+    flex-wrap:wrap;
+    gap:17px;
+    margin-bottom:19px;
+}
+
+.legend-item {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.dot {
+    width:9px;
+    height:9px;
+    border-radius:3px;
+}
+
+.dot.free {background:var(--green);}
+.dot.busy {background:var(--red);}
+.dot.selected {background:var(--blue);}
+
+.floor-plan {
+    background:#f8faff;
+    border:1px dashed #dce3f0;
+    border-radius:13px;
+    padding:22px;
+}
+
+.floor-label {
+    font-size:10px;
+    color:var(--muted);
+    text-align:center;
+    margin-bottom:20px;
+    letter-spacing:1px;
+}
+
+.seats-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:13px;
+}
+
+.seat {
+    min-height:91px;
+    border-radius:11px;
+    border:1px solid #d8f1e7;
+    background:#edfaf4;
+    color:#15996a;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    transition:.2s;
+}
+
+.seat:hover {
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(30,60,90,.10);
+}
+
+.seat.busy {
+    background:#fff1f1;
+    border-color:#ffdddd;
+    color:#dc5555;
+}
+
+.seat.selected {
+    background:#edf2ff;
+    border:2px solid var(--blue);
+    color:var(--blue);
+}
+
+.seat strong {font-size:13px;}
+.seat small {font-size:9px;font-weight:700;}
+.seat-icon {font-size:19px;}
+
+.floor-footer {
+    text-align:center;
+    color:#a0a9b9;
+    font-size:9px;
+    margin-top:20px;
+}
+
+/* ИНФОРМАЦИЯ О МЕСТЕ */
+
+.seat-details {
+    background:#f8faff;
+    border:1px solid var(--border);
+    padding:16px;
+    border-radius:12px;
+}
+
+.seat-details h3 {
+    font-size:14px;
+    margin-bottom:7px;
+}
+
+.seat-details p {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.6;
+}
+
+.detail-row {
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    margin-top:13px;
+    padding-top:12px;
+    border-top:1px solid var(--border);
+}
+
+.detail-row span {color:var(--muted);}
+.detail-row strong {font-weight:600;}
+
+.primary-button {
+    background:var(--blue);
+    color:white;
+    padding:12px 15px;
+    border-radius:9px;
+    font-size:11px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.primary-button:hover {
+    background:#3156c5;
+    transform:translateY(-1px);
+}
+
+.secondary-button {
+    background:var(--blue-light);
+    color:var(--blue);
+    padding:11px 14px;
+    border-radius:9px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.danger-button {
+    background:var(--red-light);
+    color:#dc5555;
+    padding:11px 14px;
+    border-radius:9px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.full-button {
+    width:100%;
+    margin-top:14px;
+}
+
+/* АКТУАЛЬНОСТЬ ДАННЫХ */
+
+.freshness {
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    background:var(--green-light);
+    border-radius:12px;
+    padding:15px;
+}
+
+.freshness-icon {
+    width:32px;
+    height:32px;
+    background:white;
+    color:var(--green);
+    border-radius:9px;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+}
+
+.freshness strong {
+    font-size:11px;
+    display:block;
+}
+
+.freshness p {
+    font-size:10px;
+    color:#568e79;
+    margin-top:5px;
+    line-height:1.5;
+}
+
+.freshness.warning {
+    background:#fff4e5;
+}
+
+.freshness.warning .freshness-icon {
+    color:var(--orange);
+}
+
+.freshness.warning p {
+    color:#a47a46;
+}
+
+/* ИСТОРИЯ */
+
+.activity-item,
+.history-item {
+    display:flex;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.activity-item:last-child,
+.history-item:last-child {
+    border-bottom:none;
+}
+
+.activity-icon {
+    width:32px;
+    height:32px;
+    background:var(--blue-light);
+    color:var(--blue);
+    border-radius:9px;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+}
+
+.activity-text strong,
+.history-item strong {
+    font-size:11px;
+    display:block;
+}
+
+.activity-text p,
+.history-item p {
+    font-size:10px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.history-marker {
+    width:10px;
+    height:10px;
+    background:var(--blue);
+    border-radius:50%;
+    margin-top:4px;
+    flex-shrink:0;
+}
+
+/* СТРАНИЦЫ */
+
+.page-section {display:none;}
+.page-section.active {display:block;}
+
+/* ТАБЛИЦА АДМИНИСТРАТОРА */
+
+.admin-table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+.admin-table th {
+    text-align:left;
+    font-size:10px;
+    color:var(--muted);
+    padding:13px 10px;
+    border-bottom:1px solid var(--border);
+}
+
+.admin-table td {
+    font-size:11px;
+    padding:14px 10px;
+    border-bottom:1px solid var(--border);
+}
+
+.status {
+    display:inline-block;
+    padding:6px 9px;
+    border-radius:7px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.status.free {
+    background:var(--green-light);
+    color:#15996a;
+}
+
+.status.busy {
+    background:var(--red-light);
+    color:#dc5555;
+}
+
+.table-button {
+    background:var(--blue-light);
+    color:var(--blue);
+    padding:7px 10px;
+    border-radius:7px;
+    font-size:10px;
+    font-weight:600;
+}
+
+.table-wrap {overflow-x:auto;}
+
+/* ЗАЯВКИ */
+
+.request-card {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:15px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.request-card:last-child {border-bottom:none;}
+
+.request-card strong {
+    font-size:12px;
+}
+
+.request-card p {
+    color:var(--muted);
+    font-size:10px;
+    margin-top:5px;
+}
+
+.request-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+}
+
+.empty-message {
+    color:var(--muted);
+    font-size:11px;
+    padding:10px 0;
+    line-height:1.6;
+}
+
+/* УВЕДОМЛЕНИЯ */
+
+.toast {
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    max-width:calc(100% - 40px);
+    background:#17233c;
+    color:white;
+    padding:15px 20px;
+    border-radius:11px;
+    font-size:12px;
+    box-shadow:0 10px 30px #17233c33;
+    opacity:0;
+    transform:translateY(15px);
+    transition:.3s;
+    pointer-events:none;
+    z-index:10;
+}
+
+.toast.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media(max-width:1050px) {
+    .stats {grid-template-columns:repeat(2,1fr);}
+    .content-grid {grid-template-columns:1fr;}
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        width:68px;
+        padding:20px 8px;
+    }
+
+    .logo {justify-content:center;padding:0;}
+    .logo-text,.menu-label,.nav-text,.sidebar-bottom {display:none;}
+    .nav-button {justify-content:center;padding:13px 5px;}
+    .nav-icon {width:auto;}
+    .main {padding:20px 14px;}
+    .page-title h1 {font-size:21px;}
+    .seats-grid {grid-template-columns:repeat(2,1fr);}
+    .stats {gap:10px;}
+    .stat-card {padding:14px;}
+    .stat-card h2 {font-size:23px;}
+    .date-label {display:none;}
+    .panel {padding:16px;}
+    .request-card {align-items:flex-start;flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">⌂</div>
+            <div class="logo-text">
+                <div class="logo-name">WorkSpace</div>
+                <div class="logo-sub">COWORKING SYSTEM</div>
+            </div>
+        </div>
+
+        <div class="menu-label">ГЛАВНОЕ МЕНЮ</div>
+
+        <button class="nav-button active"
+            onclick="showPage('dashboard',this)">
+            <span class="nav-icon">▦</span>
+            <span class="nav-text">Карта занятости</span>
+        </button>
+
+        <button class="nav-button"
+            onclick="showPage('admin',this)">
+            <span class="nav-icon">⚙</span>
+            <span class="nav-text">Управление местами</span>
+        </button>
+
+        <button class="nav-button"
+            onclick="showPage('history',this)">
+            <span class="nav-icon">◷</span>
+            <span class="nav-text">История изменений</span>
+        </button>
+
+        <div class="sidebar-bottom">
+            <strong>Информация</strong>
+            <p>Учебная система отображения занятости рабочих мест в коворкинге.</p>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div class="breadcrumb">
+                Рабочее пространство /
+                <span id="breadcrumb">Карта занятости</span>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">АД</div>
+                <div class="profile-info">
+                    <strong>Администратор</strong>
+                    <small>Демонстрационный режим</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
+
+        <section class="page-section active" id="dashboard">
+
+            <div class="page-title">
+                <div>
+                    <h1>Добро пожаловать!</h1>
+                    <p>Посмотрите, какие рабочие места сейчас свободны.</p>
+                </div>
+                <div class="date-label" id="currentDate"></div>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon stat-green">✓</span>
+                        <span class="small-tag">Доступно</span>
+                    </div>
+                    <h2 id="freeCount">0</h2>
+                    <p>Свободных мест</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon stat-red">⌁</span>
+                        <span class="small-tag">Занято</span>
+                    </div>
+                    <h2 id="busyCount">0</h2>
+                    <p>Занятых мест</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon stat-blue">▦</span>
+                        <span class="small-tag">Всего</span>
+                    </div>
+                    <h2 id="totalCount">16</h2>
+                    <p>Рабочих мест</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon stat-orange">◷</span>
+                        <span class="small-tag">Обновление</span>
+                    </div>
+                    <h2 id="updateTime" style="font-size:20px">--:--</h2>
+                    <p>Последнее изменение</p>
+                </div>
+
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>План коворкинга</h2>
+                            <p>Выберите место, чтобы посмотреть его статус</p>
+                        </div>
+                        <span class="small-tag">Зал № 1</span>
+                    </div>
+
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="dot free"></span> Свободно
+                        </div>
+                        <div class="legend-item">
+                            <span class="dot busy"></span> Занято
+                        </div>
+                        <div class="legend-item">
+                            <span class="dot selected"></span> Выбрано
+                        </div>
+                    </div>
+
+                    <div class="floor-plan">
+                        <div class="floor-label">
+                            РАБОЧАЯ ЗОНА · 1 ЭТАЖ
+                        </div>
+
+                        <div class="seats-grid" id="seatsGrid"></div>
+
+                        <div class="floor-footer">
+                            ВХОД В ПОМЕЩЕНИЕ ↓
+                        </div>
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Информация о месте</h2>
+                                <p>Подробности выбранного рабочего места</p>
+                            </div>
+                        </div>
+
+                        <div class="seat-details" id="seatDetails">
+                            <h3>Место не выбрано</h3>
+                            <p>Нажмите на любое место на карте, чтобы увидеть информацию о нём.</p>
+                        </div>
+
+                        <button class="primary-button full-button"
+                            onclick="reportFree()">
+                            + Сообщить об освобождении
+                        </button>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Актуальность данных</h2>
+                                <p>Состояние информации о местах</p>
+                            </div>
+                            <span style="color:#20b981;font-size:18px">●</span>
+                        </div>
+
+                        <div class="freshness" id="freshnessBox">
+                            <div class="freshness-icon">✓</div>
+                            <div>
+                                <strong id="freshTitle">Данные обновлены</strong>
+                                <p id="freshText">Последнее изменение: сегодня.</p>
+                            </div>
+                        </div>
+
+                        <p style="font-size:10px;color:#a0a9b9;margin-top:12px;line-height:1.6">
+                            Статусы мест обновляются администратором вручную после проверки информации.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- АДМИНИСТРАТОР -->
+
+        <section class="page-section" id="admin">
+
+            <div class="page-title">
+                <div>
+                    <h1>Управление местами</h1>
+                    <p>Изменение статуса рабочих мест коворкинга.</p>
+                </div>
+                <span class="small-tag">Панель администратора</span>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Список рабочих мест</h2>
+                        <p>Выберите действие для изменения статуса</p>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>МЕСТО</th>
+                                <th>ЗОНА</th>
+                                <th>СТАТУС</th>
+                                <th>ДЕЙСТВИЕ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Заявки посетителей</h2>
+                        <p>Проверка сообщений об освободившихся местах</p>
+                    </div>
+                    <span class="small-tag" id="requestCount">0 заявок</span>
+                </div>
+
+                <div id="requestsContainer"></div>
+
+            </div>
+
+            <div class="panel">
+                <h2 style="font-size:14px;margin-bottom:10px">
+                    Работа администратора
+                </h2>
+                <p style="font-size:11px;color:var(--muted);line-height:1.8">
+                    Администратор отвечает за актуальность информации о занятости.
+                    При получении сообщения об освободившемся месте он проверяет заявку
+                    и принимает решение об изменении статуса. Все действия
+                    записываются в историю.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- ИСТОРИЯ -->
+
+        <section class="page-section" id="history">
+
+            <div class="page-title">
+                <div>
+                    <h1>История изменений</h1>
+                    <p>Журнал действий с рабочими местами.</p>
+                </div>
+                <span class="small-tag">Журнал событий</span>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Последние события</h2>
+                        <p>Изменения статусов рабочих мест и заявки</p>
+                    </div>
+                </div>
+
+                <div id="historyList"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// ИСХОДНЫЕ ДАННЫЕ
+
+let seats = [
+    {id:1,free:true},
+    {id:2,free:false},
+    {id:3,free:true},
+    {id:4,free:false},
+    {id:5,free:true},
+    {id:6,free:true},
+    {id:7,free:false},
+    {id:8,free:true},
+    {id:9,free:false},
+    {id:10,free:true},
+    {id:11,free:false},
+    {id:12,free:true},
+    {id:13,free:true},
+    {id:14,free:false},
+    {id:15,free:true},
+    {id:16,free:false}
+];
+
+let selectedSeat = null;
+let history = [];
+let pendingRequests = [];
+let lastUpdate = new Date();
+
+// ФОРМАТИРОВАНИЕ ВРЕМЕНИ
+
+function getTime(date) {
+    return date.toLocaleTimeString('ru-RU',{
+        hour:'2-digit',
+        minute:'2-digit'
+    });
+}
+
+// НАВИГАЦИЯ
+
+function showPage(page,button) {
+
+    document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    document.getElementById(page).classList.add('active');
+
+    document.querySelectorAll('.nav-button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    const names = {
+        dashboard:'Карта занятости',
+        admin:'Управление местами',
+        history:'История изменений'
+    };
+
+    document.getElementById('breadcrumb').textContent = names[page];
+
+    renderAll();
+}
+
+// ОТОБРАЖЕНИЕ КАРТЫ
+
+function renderSeats() {
+
+    const grid = document.getElementById('seatsGrid');
+    grid.innerHTML = '';
+
+    seats.forEach(seat => {
+
+        const button = document.createElement('button');
+
+        button.className =
+            'seat ' +
+            (!seat.free ? 'busy ' : '') +
+            (selectedSeat === seat.id ? 'selected' : '');
+
+        button.innerHTML = `
+            <span class="seat-icon">${seat.free ? '⌂' : '●'}</span>
+            <strong>Место ${seat.id}</strong>
+            <small>${seat.free ? 'СВОБОДНО' : 'ЗАНЯТО'}</small>
+        `;
+
+        button.onclick = () => selectSeat(seat.id);
+
+        grid.appendChild(button);
+
+    });
+
+}
+
+// ВЫБОР МЕСТА
+
+function selectSeat(id) {
+
+    selectedSeat = id;
+
+    const seat = seats.find(item => item.id === id);
+
+    const details = document.getElementById('seatDetails');
+
+    details.innerHTML = `
+        <h3>Рабочее место № ${seat.id}</h3>
+        <p>Основная рабочая зона, первый этаж коворкинга.</p>
+
+        <div class="detail-row">
+            <span>Статус</span>
+            <strong style="color:${seat.free ? '#20b981' : '#ef6262'}">
+                ${seat.free ? 'Свободно' : 'Занято'}
+            </strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Тип места</span>
+            <strong>Рабочий стол</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Номер</span>
+            <strong>№ ${seat.id}</strong>
+        </div>
+    `;
+
+    renderSeats();
+
+}
+
+// СТАТИСТИКА
+
+function renderStats() {
+
+    const free = seats.filter(seat => seat.free).length;
+    const busy = seats.length - free;
+
+    document.getElementById('freeCount').textContent = free;
+    document.getElementById('busyCount').textContent = busy;
+    document.getElementById('totalCount').textContent = seats.length;
+    document.getElementById('updateTime').textContent = getTime(lastUpdate);
+
+    const age = Date.now() - lastUpdate.getTime();
+    const minutes = Math.floor(age / 60000);
+
+    const box = document.getElementById('freshnessBox');
+    const title = document.getElementById('freshTitle');
+    const text = document.getElementById('freshText');
+
+    text.textContent =
+        `Последнее изменение: ${lastUpdate.toLocaleString('ru-RU')}`;
+
+    if (minutes < 60) {
+        box.classList.remove('warning');
+        title.textContent = 'Информация недавно обновлена';
+    } else {
+        box.classList.add('warning');
+        title.textContent = 'Проверьте актуальность данных';
+    }
+
+}
+
+// ИЗМЕНЕНИЕ СТАТУСА АДМИНИСТРАТОРОМ
+
+function changeStatus(id) {
+
+    const seat = seats.find(item => item.id === id);
+
+    seat.free = !seat.free;
+
+    lastUpdate = new Date();
+
+    const message = seat.free
+        ? `Администратор освободил место №${id}`
+        : `Администратор отметил место №${id} как занятое`;
+
+    addHistory(message);
+
+    renderAll();
+
+    showToast('Статус рабочего места обновлён');
+
+}
+
+// СООБЩЕНИЕ ПОСЕТИТЕЛЯ
+
+function reportFree() {
+
+    if (!selectedSeat) {
+        showToast('Сначала выберите место на карте');
+        return;
+    }
+
+    const seat = seats.find(item => item.id === selectedSeat);
+
+    if (seat.free) {
+        showToast('Это место уже отмечено как свободное');
+        return;
+    }
+
+    const alreadySent = pendingRequests.some(
+        request => request.seatId === selectedSeat
+    );
+
+    if (alreadySent) {
+        showToast('Заявка на это место уже отправлена');
+        return;
+    }
+
+    pendingRequests.push({
+        seatId:selectedSeat,
+        time:new Date()
+    });
+
+    addHistory(
+        `Получена заявка об освобождении места №${selectedSeat}`
+    );
+
+    renderAll();
+
+    showToast('Заявка отправлена администратору');
+
+// ПЕРЕХОД В ПАНЕЛЬ АДМИНИСТРАТОРА
+
+}
+
+// ПОДТВЕРЖДЕНИЕ ЗАЯВКИ
+
+function approveRequest(index) {
+
+    const request = pendingRequests[index];
+
+    const seat = seats.find(
+        item => item.id === request.seatId
+    );
+
+    if (!seat || seat.free) {
+        pendingRequests.splice(index,1);
+        renderAll();
+        showToast('Заявка больше не актуальна');
+        return;
+    }
+
+    seat.free = true;
+
+    addHistory(
+        `Администратор подтвердил освобождение места №${seat.id}`
+    );
+
+    pendingRequests.splice(index,1);
+
+    lastUpdate = new Date();
+
+    renderAll();
+
+    showToast('Заявка подтверждена. Место свободно');
+}
+
+// ОТКЛОНЕНИЕ ЗАЯВКИ
+
+function rejectRequest(index) {
+
+    const request = pendingRequests[index];
+
+    addHistory(
+        `Администратор отклонил заявку на место №${request.seatId}`
+    );
+
+    pendingRequests.splice(index,1);
+
+    renderAll();
+
+    showToast('Заявка отклонена');
+}
+
+// ИСТОРИЯ СОБЫТИЙ
+
+function addHistory(message) {
+
+    history.unshift({
+        message:message,
+        time:new Date()
+    });
+
+}
+
+// ТАБЛИЦА АДМИНИСТРАТОРА
+
+function renderAdmin() {
+
+    const table = document.getElementById('adminTable');
+
+    table.innerHTML = '';
+
+    seats.forEach(seat => {
+
+        const row = document.createElement('tr');
+
+        row.innerHTML = `
+            <td><strong>Место № ${seat.id}</strong></td>
+            <td>Основной зал</td>
+            <td>
+                <span class="status ${seat.free ? 'free' : 'busy'}">
+                    ${seat.free ? 'Свободно' : 'Занято'}
+                </span>
+            </td>
+            <td>
+                <button class="table-button"
+                    onclick="changeStatus(${seat.id})">
+                    Изменить
+                </button>
+            </td>
+        `;
+
+        table.appendChild(row);
+
+    });
+
+}
+
+// СПИСОК ЗАЯВОК
+
+function renderRequests() {
+
+    const container = document.getElementById('requestsContainer');
+
+    document.getElementById('requestCount').textContent =
+        pendingRequests.length + ' заявок';
+
+    if (pendingRequests.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-message">
+                Новых заявок пока нет. Сообщения посетителей
+                будут отображаться здесь.
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = pendingRequests.map((request,index) => `
+        <div class="request-card">
+
+            <div>
+                <strong>Место № ${request.seatId}</strong>
+                <p>Заявка получена в ${getTime(request.time)}</p>
+                <p>Статус: ожидает проверки администратора</p>
+            </div>
+
+            <div class="request-actions">
+                <button class="primary-button"
+                    onclick="approveRequest(${index})">
+                    Подтвердить
+                </button>
+
+                <button class="danger-button"
+                    onclick="rejectRequest(${index})">
+                    Отклонить
+                </button>
+            </div>
+
+        </div>
+    `).join('');
+
+}
+
+// ОТОБРАЖЕНИЕ ИСТОРИИ
+
+function renderHistory() {
+
+    const list = document.getElementById('historyList');
+
+    if (history.length === 0) {
+
+        list.innerHTML = `
+            <p class="empty-message">
+                Пока изменений не было.
+            </p>
+        `;
+
+        return;
+    }
+
+    list.innerHTML = history.map(item => `
+        <div class="history-item">
+            <div class="history-marker"></div>
+
+            <div>
+                <strong>${item.message}</strong>
+                <p>
+                    ${item.time.toLocaleDateString('ru-RU')},
+                    ${getTime(item.time)}
+                    · Система коворкинга
+                </p>
+            </div>
+        </div>
+    `).join('');
+
+}
+
+// ОБНОВЛЕНИЕ ВСЕХ ЭЛЕМЕНТОВ
+
+function renderAll() {
+
+    renderSeats();
+    renderStats();
+    renderAdmin();
+    renderRequests();
+    renderHistory();
+
+}
+
+// УВЕДОМЛЕНИЯ
+
+function showToast(message) {
+
+    const toast = document.getElementById('toast');
+
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    },2800);
+
+}
+
+// ДАТА
+
+document.getElementById('currentDate').textContent =
+    new Date().toLocaleDateString('ru-RU',{
+        day:'numeric',
+        month:'long',
+        year:'numeric'
+    });
+
+// ЗАПУСК СИСТЕМЫ
+
+addHistory('Система запущена. Загружены демонстрационные данные.');
+
+renderAll();
+
+</script>
+
+</body>
+</html>
